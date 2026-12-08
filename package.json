@@ -1,0 +1,12 @@
+{
+  "name": "paws-and-homes",
+  "version": "1.0.0",
+  "description": "Paws & Homes Adoption Centre - full stack project (HTML, CSS, JavaScript, Node.js, Express, SQLite)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

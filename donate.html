@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - Paws & Homes</title>
+    <link rel="stylesheet" href="style.css">        
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🐾 Paws & Homes Adoption Centre</h1>
+
+        <nav>
+            <a href="homepage.html">Home</a> |
+            <a href="about.html">About Us</a> |
+            <a href="adopt.html">Adopt</a> |
+            <a href="adoption-form.html">Adoption Form</a> |
+            <a href="volunteer.html">Volunteer</a> |
+            <a href="donate.html">Donate</a> |
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <h2>💝 Support Our Animals</h2>
+
+        <p>
+            Your support helps us provide food, shelter, medicines and
+            care to animals waiting for their forever homes.
+        </p>
+
+        <h3>Your Donation Can Help With</h3>
+
+        <ul>
+            <li>🍲 Food and clean drinking water</li>
+            <li>💊 Veterinary treatment and medicines</li>
+            <li>🏠 Shelter and bedding</li>
+            <li>🧸 Toys and enrichment</li>
+            <li>🐾 Rescue and rehabilitation</li>
+        </ul>
+
+        <h3>Donation Form</h3>
+
+        <form data-api="/api/donations" data-type="donation">
+
+            <label for="name">Full Name:</label>
+            <br>
+            <input type="text" id="name" name="name" required>
+
+            <br><br>
+
+            <label for="email">Email Address:</label>
+            <br>
+            <input type="email" id="email" name="email" required>
+
+            <br><br>
+
+            <label for="amount">Donation Amount:</label>
+            <br>
+
+            <select id="amount" name="amount" required>
+                <option value="">-- Select Amount --</option>
+                <option value="500">₹500</option>
+                <option value="1000">₹1,000</option>
+                <option value="2000">₹2,000</option>
+                <option value="5000">₹5,000</option>
+                <option value="10000">₹10,000</option>
+                <option value="Other">Other Amount</option>
+            </select>
+
+            <br><br>
+
+            <label for="customamount">If Other, Enter Amount:</label>
+            <br>
+            <input type="number" id="customamount" name="customamount"
+                   min="1" placeholder="₹ Amount">
+
+            <br><br>
+
+            <label for="purpose">Donation Purpose:</label>
+            <br>
+
+            <select id="purpose" name="purpose" required>
+                <option value="">-- Select Purpose --</option>
+                <option value="Animal Food">Animal Food</option>
+                <option value="Medical Care">Medical Care</option>
+                <option value="Shelter">Shelter</option>
+                <option value="Rescue">Rescue</option>
+                <option value="General Support">General Support</option>
+            </select>
+
+            <br><br>
+
+            <label for="message">Message:</label>
+            <br>
+
+            <textarea id="message" name="message" rows="4" cols="45"
+                placeholder="Write a message (optional)"></textarea>
+
+            <br><br>
+
+            <input type="checkbox" id="anonymous" name="anonymous">
+            <label for="anonymous">
+                Make my donation anonymous.
+            </label>
+
+            <br><br>
+
+            <input type="submit" value="Donate Now">
+            <input type="reset" value="Clear">
+
+        </form>
+
+        <h3>Other Ways to Help</h3>
+
+        <p>
+            You can also support Paws & Homes by adopting a pet,
+            volunteering your time, or sharing our adoption information
+            with friends and family.
+        </p>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Paws & Homes Adoption Centre.</p>
+        <p>Made with ❤️ for animals in need.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

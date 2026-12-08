@@ -1,0 +1,1534 @@
+/* =========================================================
+   Paws & Homes Adoption Centre — styling.css
+   Theme taken from the "Pet Adoption Website Progress Update" deck:
+   deep forest green, warm cream, coral accent, mint + gold details,
+   high-contrast serif headlines with a clean geometric sans body.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap");
+
+/* ---------- 1. Theme tokens ---------- */
+:root {
+  /* palette (from the deck) */
+  --forest:      #12292b;   /* darkest green: title / closing slides */
+  --forest-2:    #1a3335;   /* cards on dark, headings on cream */
+  --cream:       #f7f2e9;   /* page background */
+  --cream-2:     #fffcf6;   /* raised surfaces */
+  --coral:       #ef7162;   /* primary accent / CTAs */
+  --coral-deep:  #c9503f;   /* coral for text on cream (contrast-safe) */
+  --mint:        #a9d5c4;   /* soft green highlights + dividers */
+  --mint-soft:   #dcece5;   /* tinted panels */
+  --gold:        #e8c171;   /* small highlights, focus ring */
+  --sage:        #6b8578;   /* muted text */
+
+  /* type */
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-body:    "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* shape + rhythm */
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow:    0 10px 30px rgba(18, 41, 43, 0.10);
+  --page-w:    1120px;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--forest-2);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--forest-2);
+  margin: 0 0 0.6em;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+h3 { font-size: 1.5rem; }
+
+p  { margin: 0 0 1em; max-width: 68ch; }
+strong { font-weight: 700; }
+
+a {
+  color: var(--coral-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+a:hover { color: var(--forest); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* the page uses <hr> between sections; the layout does the separating now */
+hr { display: none; }
+
+/* ---------- 3. Header + navigation ---------- */
+/* Works with the fixed markup (h1 + nav inside <header>)
+   and with the current markup (h1 + nav directly under <body>). */
+.header:empty { display: none; }
+
+.header,
+body > h1,
+body > nav {
+  background: var(--forest);
+  margin: 0;
+}
+
+.header h1,
+body > h1 {
+  color: #fff;
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  padding: 1.6rem 1.5rem 0.4rem;
+  text-align: center;
+}
+
+.header nav,
+body > nav {
+  /* hides the literal " | " separators, links reset their own size */
+  font-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem 1.4rem;
+  border-bottom: 4px solid var(--coral);
+}
+
+.header nav a,
+body > nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--mint);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.header nav a:hover,
+body > nav a:hover {
+  background: rgba(169, 213, 196, 0.16);
+  color: #fff;
+}
+
+/* current page: add aria-current="page" to the matching link */
+nav a[aria-current="page"] {
+  background: var(--coral);
+  color: var(--forest);
+  font-weight: 700;
+}
+
+/* ---------- 4. Page layout ---------- */
+main {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+main > section {
+  background: var(--cream-2);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: var(--shadow);
+}
+
+main > section > h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 5px;
+  margin-top: 0.7rem;
+  border-radius: 3px;
+  background: var(--coral);
+}
+
+/* ---------- 5. Buttons (links styled as buttons) ---------- */
+.btn,
+button,
+input[type="submit"],
+input[type="button"] {
+  display: inline-block;
+  font: 700 1rem/1 var(--font-body);
+  color: var(--forest);
+  background: var(--coral);
+  border: 2px solid var(--coral);
+  border-radius: 999px;
+  padding: 0.95rem 1.7rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+/* ---------- 6. Home page ("<body class="home">" turns these on) ---------- */
+
+/* hero */
+.home main > section:first-child {
+  background: var(--forest);
+  color: #e9f2ee;
+  box-shadow: none;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 4rem);
+}
+.home main > section:first-child h2 {
+  color: #fff;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  max-width: 14ch;
+}
+.home main > section:first-child h2::after { background: var(--coral); }
+.home main > section:first-child p { font-size: 1.15rem; }
+
+/* hero buttons: the two links in the last paragraph */
+.home main > section:first-child p:last-child { margin-top: 1.8rem; font-size: 0; }
+.home main > section:first-child p:last-child a {
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.95rem 1.7rem;
+  margin: 0 0.75rem 0.75rem 0;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--forest);
+  border: 2px solid var(--coral);
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+.home main > section:first-child p:last-child a:last-child {
+  background: transparent;
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.home main > section:first-child p:last-child a:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--forest);
+  transform: translateY(-2px);
+}
+
+/* "Why adopt" list as a soft grid */
+main ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+main ul li {
+  background: var(--mint-soft);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  font-weight: 500;
+}
+
+/* featured pets: the <table> becomes a card grid */
+main table,
+main tbody,
+main tr { display: block; width: 100%; }
+
+main table { border: 0; border-collapse: separate; }
+
+main tr {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+main td {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  padding: 0 0 1.5rem;
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(18, 41, 43, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+main td:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+main td img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  margin-bottom: 1.1rem;
+}
+main td h3,
+main td p { padding: 0 1.4rem; }
+main td h3 { margin-bottom: 0.3rem; }
+main td p  { margin-bottom: 0.6rem; color: var(--sage); }
+main td p + p { color: var(--forest-2); }
+
+main td a {
+  align-self: flex-start;
+  margin: 0.4rem 1.4rem 0;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+main td a:hover { background: var(--forest); color: #fff; }
+
+/* "How adoption works": a real sequence, so numbered steps fit */
+main ol {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  gap: 1rem;
+}
+main ol li {
+  counter-increment: step;
+  position: relative;
+  padding: 1.1rem 1.2rem 1.1rem 4.2rem;
+  background: var(--cream);
+  border-radius: var(--radius-md);
+}
+main ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--forest);
+  font: 400 1.25rem/1 var(--font-display);
+}
+
+/* colour-blocked sections further down the home page */
+.home main > section:nth-child(6) { background: var(--mint-soft); }   /* volunteer */
+.home main > section:nth-child(7) { background: var(--coral); }       /* donate    */
+.home main > section:nth-child(7),
+.home main > section:nth-child(7) h2 { color: var(--forest); }
+.home main > section:nth-child(7) h2::after { background: var(--forest); }
+.home main > section:nth-child(7) a { color: var(--forest); font-weight: 700; }
+
+.home main > section:nth-child(8) {                                    /* closing CTA */
+  background: var(--forest);
+  color: #e9f2ee;
+  text-align: center;
+  box-shadow: none;
+}
+.home main > section:nth-child(8) h2 { color: #fff; }
+.home main > section:nth-child(8) h2::after { margin-inline: auto; }
+.home main > section:nth-child(8) p { margin-inline: auto; }
+.home main > section:nth-child(8) a { color: var(--gold); font-weight: 700; }
+.home main > section:nth-child(8) a:hover { color: #fff; }
+
+/* ---------- 7. Forms (adoption, volunteer, contact) ---------- */
+form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 720px;
+}
+
+fieldset {
+  border: 2px solid var(--mint);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.4rem 1.4rem;
+  margin: 0;
+}
+legend {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  padding: 0 0.6rem;
+  color: var(--forest);
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--forest-2);
+  background: #fff;
+  border: 2px solid #c6ddd3;
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea { min-height: 140px; resize: vertical; }
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--forest-2);
+  box-shadow: 0 0 0 4px rgba(232, 193, 113, 0.55);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--coral);
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-right: 0.5rem;
+}
+
+::placeholder { color: var(--sage); opacity: 0.8; }
+
+/* ---------- 8. General tables (pet lists, info tables on inner pages) ---------- */
+/* Home-page card table is handled above; this covers tables with <th> headers */
+main table:has(th) { display: table; border-radius: var(--radius-md); overflow: hidden; }
+main table:has(th) tbody { display: table-row-group; }
+main table:has(th) tr { display: table-row; }
+main table:has(th) th,
+main table:has(th) td {
+  display: table-cell;
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--mint);
+}
+main table:has(th) th { background: var(--forest); color: #fff; font-weight: 700; }
+main table:has(th) tr:nth-child(even) td { background: var(--mint-soft); }
+
+/* ---------- 9. Footer ---------- */
+footer {
+  background: var(--forest);
+  color: #cfe3da;
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+  border-top: 4px solid var(--coral);
+}
+footer h3 { color: #fff; }
+footer p  { margin-inline: auto; }
+footer a  { color: var(--mint); text-decoration: none; margin: 0 0.3rem; }
+footer a:hover { color: var(--gold); text-decoration: underline; }
+footer p:last-child { font-size: 0.85rem; color: var(--sage); margin-bottom: 0; }
+
+/* ---------- 10. Responsive ---------- */
+@media (max-width: 720px) {
+  body { font-size: 1rem; }
+  main { padding: 1.5rem 0.9rem 2rem; gap: 1.25rem; }
+  main tr { grid-template-columns: 1fr; }
+  main td img { height: 200px; }
+  .header nav a,
+  body > nav a { padding: 0.45rem 0.8rem; }
+}
+
+/* ---------- 11. Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   Paws & Homes Adoption Centre — styling.css
+   Theme taken from the "Pet Adoption Website Progress Update" deck:
+   deep forest green, warm cream, coral accent, mint + gold details,
+   high-contrast serif headlines with a clean geometric sans body.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap");
+
+/* ---------- 1. Theme tokens ---------- */
+:root {
+  /* palette (from the deck) */
+  --forest:      #12292b;   /* darkest green: title / closing slides */
+  --forest-2:    #1a3335;   /* cards on dark, headings on cream */
+  --cream:       #f7f2e9;   /* page background */
+  --cream-2:     #fffcf6;   /* raised surfaces */
+  --coral:       #ef7162;   /* primary accent / CTAs */
+  --coral-deep:  #c9503f;   /* coral for text on cream (contrast-safe) */
+  --mint:        #a9d5c4;   /* soft green highlights + dividers */
+  --mint-soft:   #dcece5;   /* tinted panels */
+  --gold:        #e8c171;   /* small highlights, focus ring */
+  --sage:        #6b8578;   /* muted text */
+
+  /* type */
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-body:    "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* shape + rhythm */
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow:    0 10px 30px rgba(18, 41, 43, 0.10);
+  --page-w:    1120px;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--forest-2);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--forest-2);
+  margin: 0 0 0.6em;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+h3 { font-size: 1.5rem; }
+
+p  { margin: 0 0 1em; max-width: 68ch; }
+strong { font-weight: 700; }
+
+a {
+  color: var(--coral-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+a:hover { color: var(--forest); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* the page uses <hr> between sections; the layout does the separating now */
+hr { display: none; }
+
+/* ---------- 3. Header + navigation ---------- */
+/* Works with the fixed markup (h1 + nav inside <header>)
+   and with the current markup (h1 + nav directly under <body>). */
+.header:empty { display: none; }
+
+.header,
+body > h1,
+body > nav {
+  background: var(--forest);
+  margin: 0;
+}
+
+.header h1,
+body > h1 {
+  color: #fff;
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  padding: 1.6rem 1.5rem 0.4rem;
+  text-align: center;
+}
+
+.header nav,
+body > nav {
+  /* hides the literal " | " separators, links reset their own size */
+  font-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem 1.4rem;
+  border-bottom: 4px solid var(--coral);
+}
+
+.header nav a,
+body > nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--mint);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.header nav a:hover,
+body > nav a:hover {
+  background: rgba(169, 213, 196, 0.16);
+  color: #fff;
+}
+
+/* current page: add aria-current="page" to the matching link */
+nav a[aria-current="page"] {
+  background: var(--coral);
+  color: var(--forest);
+  font-weight: 700;
+}
+
+/* ---------- 4. Page layout ---------- */
+main {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+main > section {
+  background: var(--cream-2);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: var(--shadow);
+}
+
+main > section > h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 5px;
+  margin-top: 0.7rem;
+  border-radius: 3px;
+  background: var(--coral);
+}
+
+/* ---------- 5. Buttons (links styled as buttons) ---------- */
+.btn,
+button,
+input[type="submit"],
+input[type="button"] {
+  display: inline-block;
+  font: 700 1rem/1 var(--font-body);
+  color: var(--forest);
+  background: var(--coral);
+  border: 2px solid var(--coral);
+  border-radius: 999px;
+  padding: 0.95rem 1.7rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+/* ---------- 6. Home page ("<body class="home">" turns these on) ---------- */
+
+/* hero */
+.home main > section:first-child {
+  background: var(--forest);
+  color: #e9f2ee;
+  box-shadow: none;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 4rem);
+}
+.home main > section:first-child h2 {
+  color: #fff;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  max-width: 14ch;
+}
+.home main > section:first-child h2::after { background: var(--coral); }
+.home main > section:first-child p { font-size: 1.15rem; }
+
+/* hero buttons: the two links in the last paragraph */
+.home main > section:first-child p:last-child { margin-top: 1.8rem; font-size: 0; }
+.home main > section:first-child p:last-child a {
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.95rem 1.7rem;
+  margin: 0 0.75rem 0.75rem 0;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--forest);
+  border: 2px solid var(--coral);
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+.home main > section:first-child p:last-child a:last-child {
+  background: transparent;
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.home main > section:first-child p:last-child a:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--forest);
+  transform: translateY(-2px);
+}
+
+/* "Why adopt" list as a soft grid */
+main ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+main ul li {
+  background: var(--mint-soft);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  font-weight: 500;
+}
+
+/* featured pets: the <table> becomes a card grid */
+main table,
+main tbody,
+main tr { display: block; width: 100%; }
+
+main table { border: 0; border-collapse: separate; }
+
+main tr {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+main td {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  padding: 0 0 1.5rem;
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(18, 41, 43, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+main td:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+main td img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  margin-bottom: 1.1rem;
+}
+main td h3,
+main td p { padding: 0 1.4rem; }
+main td h3 { margin-bottom: 0.3rem; }
+main td p  { margin-bottom: 0.6rem; color: var(--sage); }
+main td p + p { color: var(--forest-2); }
+
+main td a {
+  align-self: flex-start;
+  margin: 0.4rem 1.4rem 0;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+main td a:hover { background: var(--forest); color: #fff; }
+
+/* "How adoption works": a real sequence, so numbered steps fit */
+main ol {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  gap: 1rem;
+}
+main ol li {
+  counter-increment: step;
+  position: relative;
+  padding: 1.1rem 1.2rem 1.1rem 4.2rem;
+  background: var(--cream);
+  border-radius: var(--radius-md);
+}
+main ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--forest);
+  font: 400 1.25rem/1 var(--font-display);
+}
+
+/* colour-blocked sections further down the home page */
+.home main > section:nth-child(6) { background: var(--mint-soft); }   /* volunteer */
+.home main > section:nth-child(7) { background: var(--coral); }       /* donate    */
+.home main > section:nth-child(7),
+.home main > section:nth-child(7) h2 { color: var(--forest); }
+.home main > section:nth-child(7) h2::after { background: var(--forest); }
+.home main > section:nth-child(7) a { color: var(--forest); font-weight: 700; }
+
+.home main > section:nth-child(8) {                                    /* closing CTA */
+  background: var(--forest);
+  color: #e9f2ee;
+  text-align: center;
+  box-shadow: none;
+}
+.home main > section:nth-child(8) h2 { color: #fff; }
+.home main > section:nth-child(8) h2::after { margin-inline: auto; }
+.home main > section:nth-child(8) p { margin-inline: auto; }
+.home main > section:nth-child(8) a { color: var(--gold); font-weight: 700; }
+.home main > section:nth-child(8) a:hover { color: #fff; }
+
+/* ---------- 6b. Closing call-to-action section on inner pages ---------- */
+main > section.cta {
+  background: var(--forest);
+  color: #e9f2ee;
+  box-shadow: none;
+}
+main > section.cta h2 { color: #fff; }
+main > section.cta a { color: var(--gold); font-weight: 700; }
+main > section.cta a:hover { color: #fff; }
+
+/* ---------- 7. Forms (adoption, volunteer, contact) ---------- */
+form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 720px;
+}
+
+fieldset {
+  border: 2px solid var(--mint);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.4rem 1.4rem;
+  margin: 0;
+}
+legend {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  padding: 0 0.6rem;
+  color: var(--forest);
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--forest-2);
+  background: #fff;
+  border: 2px solid #c6ddd3;
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea { min-height: 140px; resize: vertical; }
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--forest-2);
+  box-shadow: 0 0 0 4px rgba(232, 193, 113, 0.55);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--coral);
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-right: 0.5rem;
+}
+
+::placeholder { color: var(--sage); opacity: 0.8; }
+
+/* ---------- 8. General tables (pet lists, info tables on inner pages) ---------- */
+/* Home-page card table is handled above; this covers tables with <th> headers */
+main table:has(th) { display: table; border-radius: var(--radius-md); overflow: hidden; }
+main table:has(th) tbody { display: table-row-group; }
+main table:has(th) tr { display: table-row; }
+main table:has(th) th,
+main table:has(th) td {
+  display: table-cell;
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--mint);
+}
+main table:has(th) th { background: var(--forest); color: #fff; font-weight: 700; }
+main table:has(th) tr:nth-child(even) td { background: var(--mint-soft); }
+
+/* ---------- 9. Footer ---------- */
+footer {
+  background: var(--forest);
+  color: #cfe3da;
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+  border-top: 4px solid var(--coral);
+}
+footer h3 { color: #fff; }
+footer p  { margin-inline: auto; }
+footer a  { color: var(--mint); text-decoration: none; margin: 0 0.3rem; }
+footer a:hover { color: var(--gold); text-decoration: underline; }
+footer p:last-child { font-size: 0.85rem; color: var(--sage); margin-bottom: 0; }
+
+/* ---------- 10. Responsive ---------- */
+@media (max-width: 720px) {
+  body { font-size: 1rem; }
+  main { padding: 1.5rem 0.9rem 2rem; gap: 1.25rem; }
+  main tr { grid-template-columns: 1fr; }
+  main td img { height: 200px; }
+  .header nav a,
+  body > nav a { padding: 0.45rem 0.8rem; }
+}
+
+/* ---------- 11. Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* =========================================================
+   Paws & Homes Adoption Centre — styling.css
+   Theme taken from the "Pet Adoption Website Progress Update" deck:
+   deep forest green, warm cream, coral accent, mint + gold details,
+   high-contrast serif headlines with a clean geometric sans body.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap");
+
+/* ---------- 1. Theme tokens ---------- */
+:root {
+  /* palette (from the deck) */
+  --forest:      #12292b;   /* darkest green: title / closing slides */
+  --forest-2:    #1a3335;   /* cards on dark, headings on cream */
+  --cream:       #f7f2e9;   /* page background */
+  --cream-2:     #fffcf6;   /* raised surfaces */
+  --coral:       #ef7162;   /* primary accent / CTAs */
+  --coral-deep:  #c9503f;   /* coral for text on cream (contrast-safe) */
+  --mint:        #a9d5c4;   /* soft green highlights + dividers */
+  --mint-soft:   #dcece5;   /* tinted panels */
+  --gold:        #e8c171;   /* small highlights, focus ring */
+  --sage:        #6b8578;   /* muted text */
+
+  /* type */
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-body:    "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* shape + rhythm */
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow:    0 10px 30px rgba(18, 41, 43, 0.10);
+  --page-w:    1120px;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--forest-2);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--forest-2);
+  margin: 0 0 0.6em;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+h3 { font-size: 1.5rem; }
+
+p  { margin: 0 0 1em; max-width: 68ch; }
+strong { font-weight: 700; }
+
+a {
+  color: var(--coral-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+a:hover { color: var(--forest); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* the page uses <hr> between sections; the layout does the separating now */
+hr { display: none; }
+
+/* ---------- 3. Header + navigation ---------- */
+/* Works with the fixed markup (h1 + nav inside <header>)
+   and with the current markup (h1 + nav directly under <body>). */
+.header:empty { display: none; }
+
+.header,
+body > h1,
+body > nav {
+  background: var(--forest);
+  margin: 0;
+}
+
+.header h1,
+body > h1 {
+  color: #fff;
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  padding: 1.6rem 1.5rem 0.4rem;
+  text-align: center;
+}
+
+.header nav,
+body > nav {
+  /* hides the literal " | " separators, links reset their own size */
+  font-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem 1.4rem;
+  border-bottom: 4px solid var(--coral);
+}
+
+.header nav a,
+body > nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--mint);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.header nav a:hover,
+body > nav a:hover {
+  background: rgba(169, 213, 196, 0.16);
+  color: #fff;
+}
+
+/* current page: add aria-current="page" to the matching link */
+nav a[aria-current="page"] {
+  background: var(--coral);
+  color: var(--forest);
+  font-weight: 700;
+}
+
+/* ---------- 4. Page layout ---------- */
+main {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+main > section {
+  background: var(--cream-2);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: var(--shadow);
+}
+
+main > section > h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 5px;
+  margin-top: 0.7rem;
+  border-radius: 3px;
+  background: var(--coral);
+}
+
+/* ---------- 5. Buttons (links styled as buttons) ---------- */
+.btn,
+button,
+input[type="submit"],
+input[type="button"] {
+  display: inline-block;
+  font: 700 1rem/1 var(--font-body);
+  color: var(--forest);
+  background: var(--coral);
+  border: 2px solid var(--coral);
+  border-radius: 999px;
+  padding: 0.95rem 1.7rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+/* ---------- 6. Home page ("<body class="home">" turns these on) ---------- */
+
+/* hero */
+.home main > section:first-child {
+  background: var(--forest);
+  color: #e9f2ee;
+  box-shadow: none;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 4rem);
+}
+.home main > section:first-child h2 {
+  color: #fff;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  max-width: 14ch;
+}
+.home main > section:first-child h2::after { background: var(--coral); }
+.home main > section:first-child p { font-size: 1.15rem; }
+
+/* hero buttons: the two links in the last paragraph */
+.home main > section:first-child p:last-child { margin-top: 1.8rem; font-size: 0; }
+.home main > section:first-child p:last-child a {
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.95rem 1.7rem;
+  margin: 0 0.75rem 0.75rem 0;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--forest);
+  border: 2px solid var(--coral);
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+.home main > section:first-child p:last-child a:last-child {
+  background: transparent;
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.home main > section:first-child p:last-child a:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--forest);
+  transform: translateY(-2px);
+}
+
+/* "Why adopt" list as a soft grid */
+main ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+main ul li {
+  background: var(--mint-soft);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  font-weight: 500;
+}
+
+/* featured pets: the <table> becomes a card grid */
+main table,
+main tbody,
+main tr { display: block; width: 100%; }
+
+main table { border: 0; border-collapse: separate; }
+
+main tr {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+main td {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  padding: 0 0 1.5rem;
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(18, 41, 43, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+main td:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+main td img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  margin-bottom: 1.1rem;
+}
+main td h3,
+main td p { padding: 0 1.4rem; }
+main td h3 { margin-bottom: 0.3rem; }
+main td p  { margin-bottom: 0.6rem; color: var(--sage); }
+main td p + p { color: var(--forest-2); }
+
+main td a {
+  align-self: flex-start;
+  margin: 0.4rem 1.4rem 0;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+main td a:hover { background: var(--forest); color: #fff; }
+
+/* "How adoption works": a real sequence, so numbered steps fit */
+main ol {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  gap: 1rem;
+}
+main ol li {
+  counter-increment: step;
+  position: relative;
+  padding: 1.1rem 1.2rem 1.1rem 4.2rem;
+  background: var(--cream);
+  border-radius: var(--radius-md);
+}
+main ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--forest);
+  font: 400 1.25rem/1 var(--font-display);
+}
+
+/* colour-blocked sections further down the home page */
+.home main > section:nth-child(6) { background: var(--mint-soft); }   /* volunteer */
+.home main > section:nth-child(7) { background: var(--coral); }       /* donate    */
+.home main > section:nth-child(7),
+.home main > section:nth-child(7) h2 { color: var(--forest); }
+.home main > section:nth-child(7) h2::after { background: var(--forest); }
+.home main > section:nth-child(7) a { color: var(--forest); font-weight: 700; }
+
+.home main > section:nth-child(8) {                                    /* closing CTA */
+  background: var(--forest);
+  color: #e9f2ee;
+  text-align: center;
+  box-shadow: none;
+}
+.home main > section:nth-child(8) h2 { color: #fff; }
+.home main > section:nth-child(8) h2::after { margin-inline: auto; }
+.home main > section:nth-child(8) p { margin-inline: auto; }
+.home main > section:nth-child(8) a { color: var(--gold); font-weight: 700; }
+.home main > section:nth-child(8) a:hover { color: #fff; }
+
+/* ---------- 6b. Closing call-to-action section on inner pages ---------- */
+main > section.cta {
+  background: var(--forest);
+  color: #e9f2ee;
+  box-shadow: none;
+}
+main > section.cta h2 { color: #fff; }
+main > section.cta a { color: var(--gold); font-weight: 700; }
+main > section.cta a:hover { color: #fff; }
+
+/* ---------- 7. Forms (adoption, volunteer, contact) ---------- */
+form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 720px;
+}
+
+fieldset {
+  border: 2px solid var(--mint);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.4rem 1.4rem;
+  margin: 0;
+}
+legend {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  padding: 0 0.6rem;
+  color: var(--forest);
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--forest-2);
+  background: #fff;
+  border: 2px solid #c6ddd3;
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea { min-height: 140px; resize: vertical; }
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--forest-2);
+  box-shadow: 0 0 0 4px rgba(232, 193, 113, 0.55);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--coral);
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-right: 0.5rem;
+}
+
+::placeholder { color: var(--sage); opacity: 0.8; }
+
+/* ---------- 8. General tables (pet lists, info tables on inner pages) ---------- */
+/* Home-page card table is handled above; this covers tables with <th> headers */
+main table:has(th) { display: table; border-radius: var(--radius-md); overflow: hidden; }
+main table:has(th) tbody { display: table-row-group; }
+main table:has(th) tr { display: table-row; }
+main table:has(th) th,
+main table:has(th) td {
+  display: table-cell;
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--mint);
+}
+main table:has(th) th { background: var(--forest); color: #fff; font-weight: 700; }
+main table:has(th) tr:nth-child(even) td { background: var(--mint-soft); }
+
+/* ---------- 9. Footer ---------- */
+footer {
+  background: var(--forest);
+  color: #cfe3da;
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+  border-top: 4px solid var(--coral);
+}
+footer h3 { color: #fff; }
+footer p  { margin-inline: auto; }
+footer a  { color: var(--mint); text-decoration: none; margin: 0 0.3rem; }
+footer a:hover { color: var(--gold); text-decoration: underline; }
+footer p:last-child { font-size: 0.85rem; color: var(--sage); margin-bottom: 0; }
+
+/* ---------- 9b. Form layout helpers, dark-section buttons, success page ---------- */
+fieldset { display: grid; gap: 1.1rem; min-width: 0; }
+
+.question { font-weight: 700; margin: 0 0 0.6rem; }
+.options  { display: grid; gap: 0.45rem; }
+
+.choice { display: flex; align-items: flex-start; gap: 0.6rem; }
+.choice input { margin: 0.28rem 0 0; flex-shrink: 0; }
+.choice label { margin: 0; font-weight: 500; font-size: 1rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.4rem; }
+
+input[type="reset"] {
+  font: 700 1rem/1 var(--font-body);
+  color: var(--forest-2);
+  background: transparent;
+  border: 2px solid var(--forest-2);
+  border-radius: 999px;
+  padding: 0.95rem 1.7rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+input[type="reset"]:hover { background: var(--forest-2); color: #fff; }
+
+/* buttons inside the dark .cta panels */
+main > section.cta a.btn { color: var(--forest); }
+main > section.cta a.btn:hover { background: var(--gold); border-color: var(--gold); color: var(--forest); }
+main > section.cta a.btn-outline { background: transparent; color: var(--mint); border-color: var(--mint); }
+main > section.cta a.btn-outline:hover { background: #fff; border-color: #fff; color: var(--forest); }
+
+/* success page: centred confirmation */
+.success main > section { text-align: center; }
+.success main > section > h2::after { margin-inline: auto; }
+.success main p { margin-inline: auto; }
+.success .actions { justify-content: center; }
+
+/* ---------- 10. Responsive ---------- */
+@media (max-width: 720px) {
+  body { font-size: 1rem; }
+  main { padding: 1.5rem 0.9rem 2rem; gap: 1.25rem; }
+  main tr { grid-template-columns: 1fr; }
+  main td img { height: 200px; }
+  .header nav a,
+  body > nav a { padding: 0.45rem 0.8rem; }
+}
+
+/* ---------- 11. Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ===== Added for JavaScript/backend features ===== */
+.pet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+.pet-card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.pet-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.form-message { margin-bottom: 12px; font-weight: bold; }
+.form-message.error {
+    color: #b00020;
+    background: #fdecea;
+    border: 1px solid #f5c2c0;
+    padding: 10px;
+    border-radius: 6px;
+}
+input:disabled { background: #eee; cursor: not-allowed; }
