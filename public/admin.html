@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Paws & Homes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>🐾 Paws & Homes - Admin Panel</h1>
+        <nav><a href="homepage.html">← Back to website</a></nav>
+    </header>
+    <hr>
+    <main>
+        <div id="login">
+            <label for="key">Admin key:</label><br>
+            <input type="password" id="key">
+            <button id="loginBtn">Login</button>
+            <p id="loginMsg" class="form-message"></p>
+        </div>
+        <div id="panel" style="display:none"></div>
+    </main>
+
+<script>
+let KEY = '';
+const esc = (s) => { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; };
+
+function table(title, rows, cols, extra) {
+  if (!rows.length) return `<h2>${title} (0)</h2><p>No records yet.</p>`;
+  return `<h2>${title} (${rows.length})</h2>
+  <div style="overflow-x:auto"><table border="1" cellpadding="6">
+    <tr>${cols.map(c => `<th>${c[1]}</th>`).join('')}${extra ? '<th>Action</th>' : ''}</tr>
+    ${rows.map(r => `<tr>${cols.map(c => `<td>${esc(r[c[0]])}</td>`).join('')}${extra ? `<td>${extra(r)}</td>` : ''}</tr>`).join('')}
+  </table></div>`;
+}
+
+async function load() {
+  const res = await fetch('/api/admin/data', { headers: { 'x-admin-key': KEY } });
+  if (!res.ok) { document.getElementById('loginMsg').textContent = 'Wrong admin key.'; return; }
+  const d = await res.json();
+  document.getElementById('login').style.display = 'none';
+  const panel = document.getElementById('panel');
+  panel.style.display = 'block';
+  panel.innerHTML =
+    table('Adoption Applications', d.adoptions,
+      [['id','ID'],['pet_name','Pet'],['fullname','Name'],['email','Email'],['phone','Phone'],['city','City'],['reason','Reason'],['status','Status'],['created_at','Date']],
+      (r) => `<button onclick="setStatus(${r.id},'Approved')">Approve</button> <button onclick="setStatus(${r.id},'Rejected')">Reject</button>`) +
+    table('Volunteers', d.volunteers,
+      [['id','ID'],['name','Name'],['email','Email'],['phone','Phone'],['interest','Interest'],['availability','Availability'],['created_at','Date']]) +
+    table('Donations', d.donations,
+      [['id','ID'],['name','Name'],['email','Email'],['amount','Amount (₹)'],['purpose','Purpose'],['created_at','Date']]) +
+    table('Contact Messages', d.messages,
+      [['id','ID'],['name','Name'],['email','Email'],['subject','Subject'],['message','Message'],['created_at','Date']]);
+}
+
+async function setStatus(id, status) {
+  await fetch('/api/admin/adoptions/' + id, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', 'x-admin-key': KEY },
+    body: JSON.stringify({ status })
+  });
+  load();
+}
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  KEY = document.getElementById('key').value;
+  load();
+});
+</script>
+</body>
+</html>

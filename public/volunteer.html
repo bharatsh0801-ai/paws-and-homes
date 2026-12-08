@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer - Paws & Homes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">    
+        <h1>🐾 Paws & Homes Adoption Centre</h1>
+
+        <nav>
+            <a href="homepage.html">Home</a> |
+            <a href="about.html">About Us</a> |
+            <a href="adopt.html">Adopt</a> |
+            <a href="adoption-form.html">Adoption Form</a> |
+            <a href="volunteer.html">Volunteer</a> |
+            <a href="donate.html">Donate</a> |
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <h2>❤️ Become a Volunteer</h2>
+
+        <p>
+            Animals need love, care and attention. By becoming a volunteer,
+            you can help us make their lives happier and healthier.
+        </p>
+
+        <h3>How You Can Help</h3>
+
+        <ul>
+            <li>🐶 Take dogs for walks</li>
+            <li>🐱 Spend time with cats</li>
+            <li>🍲 Help with feeding animals</li>
+            <li>🧹 Help keep the centre clean</li>
+            <li>🏠 Assist with adoption events</li>
+            <li>📢 Help spread awareness about animal adoption</li>
+        </ul>
+
+        <h3>Volunteer Application</h3>
+
+        <form data-api="/api/volunteers" data-type="volunteer">
+
+            <label for="name">Full Name:</label>
+            <br>
+            <input type="text" id="name" name="name" required>
+
+            <br><br>
+
+            <label for="email">Email:</label>
+            <br>
+            <input type="email" id="email" name="email" required>
+
+            <br><br>
+
+            <label for="phone">Phone Number:</label>
+            <br>
+            <input type="tel" id="phone" name="phone" required>
+
+            <br><br>
+
+            <label for="age">Age:</label>
+            <br>
+            <input type="number" id="age" name="age" min="16" required>
+
+            <br><br>
+
+            <label for="interest">How would you like to help?</label>
+            <br>
+
+            <select id="interest" name="interest" required>
+                <option value="">-- Select --</option>
+                <option value="Animal Care">Animal Care</option>
+                <option value="Dog Walking">Dog Walking</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Adoption Events">Adoption Events</option>
+                <option value="Social Media">Social Media & Awareness</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <br><br>
+
+            <label for="availability">When are you available?</label>
+            <br>
+
+            <select id="availability" name="availability" required>
+                <option value="">-- Select --</option>
+                <option value="Weekdays">Weekdays</option>
+                <option value="Weekends">Weekends</option>
+                <option value="Both">Weekdays & Weekends</option>
+            </select>
+
+            <br><br>
+
+            <label for="message">Tell us about yourself:</label>
+            <br>
+
+            <textarea id="message" name="message" rows="5" cols="45"
+                placeholder="Tell us why you would like to volunteer..."
+                required></textarea>
+
+            <br><br>
+
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree">
+                I agree to follow the rules and guidelines of Paws & Homes.
+            </label>
+
+            <br><br>
+
+            <input type="submit" value="Become a Volunteer">
+            <input type="reset" value="Clear Form">
+
+        </form>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Paws & Homes Adoption Centre.</p>
+        <p>Made with ❤️ for animals in need.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

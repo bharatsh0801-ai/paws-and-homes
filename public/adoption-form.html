@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adoption Form - Paws & Homes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🐾 Paws & Homes Adoption Centre</h1>
+
+        <nav>
+            <a href="homepage.html">Home</a> |
+            <a href="about.html">About Us</a> |
+            <a href="adopt.html">Adopt</a> |
+            <a href="adoption-form.html">Adoption Form</a> |
+            <a href="volunteer.html">Volunteer</a> |
+            <a href="donate.html">Donate</a> |
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <h2>🐶 Pet Adoption Application</h2>
+
+        <p>
+            Found a pet you love? Fill out the form below to start your
+            adoption journey.
+        </p>
+
+        <h3>1. Select Your Pet</h3>
+
+        <form data-api="/api/adoptions" data-type="adoption">
+
+            <label for="pet">Choose the pet you want to adopt:</label>
+            <br><br>
+
+            <select id="pet" name="pet" required>
+                <option value="">Loading pets...</option>
+            </select>
+
+            <br><br>
+
+            <h3>2. Personal Information</h3>
+
+            <label for="fullname">Full Name:</label>
+            <br>
+            <input type="text" id="fullname" name="fullname" required>
+
+            <br><br>
+
+            <label for="email">Email Address:</label>
+            <br>
+            <input type="email" id="email" name="email" required>
+
+            <br><br>
+
+            <label for="phone">Phone Number:</label>
+            <br>
+            <input type="tel" id="phone" name="phone" required>
+
+            <br><br>
+
+            <label for="age">Age:</label>
+            <br>
+            <input type="number" id="age" name="age" min="18" required>
+
+            <br><br>
+
+            <label for="occupation">Occupation:</label>
+            <br>
+            <input type="text" id="occupation" name="occupation">
+
+            <br><br>
+
+            <h3>3. Address</h3>
+
+            <label for="address">Full Address:</label>
+            <br>
+            <textarea id="address" name="address" rows="4" cols="40" required></textarea>
+
+            <br><br>
+
+            <label for="city">City:</label>
+            <br>
+            <input type="text" id="city" name="city" required>
+
+            <br><br>
+
+            <label for="state">State:</label>
+            <br>
+            <input type="text" id="state" name="state" required>
+
+            <br><br>
+
+            <label for="pincode">PIN Code:</label>
+            <br>
+            <input type="text" id="pincode" name="pincode" required>
+
+            <br><br>
+
+            <h3>4. About Your Home</h3>
+
+            <p>What type of home do you live in?</p>
+
+            <input type="radio" id="house" name="home" value="House" required>
+            <label for="house">House</label>
+
+            <br>
+
+            <input type="radio" id="apartment" name="home" value="Apartment">
+            <label for="apartment">Apartment / Flat</label>
+
+            <br>
+
+            <input type="radio" id="otherhome" name="home" value="Other">
+            <label for="otherhome">Other</label>
+
+            <br><br>
+
+            <label for="ownership">Do you own or rent your home?</label>
+            <br>
+
+            <select id="ownership" name="ownership" required>
+                <option value="">-- Select --</option>
+                <option value="Own">Own</option>
+                <option value="Rent">Rent</option>
+                <option value="Family">Family Home</option>
+            </select>
+
+            <br><br>
+
+            <h3>5. Pet Experience</h3>
+
+            <p>Have you owned a pet before?</p>
+
+            <input type="radio" id="yes" name="experience" value="Yes" required>
+            <label for="yes">Yes</label>
+
+            <br>
+
+            <input type="radio" id="no" name="experience" value="No">
+            <label for="no">No</label>
+
+            <br><br>
+
+            <label for="pets">Do you currently have any pets?</label>
+            <br>
+
+            <select id="pets" name="pets" required>
+                <option value="">-- Select --</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <br><br>
+
+            <label for="reason">Why would you like to adopt this pet?</label>
+            <br>
+
+            <textarea id="reason" name="reason" rows="5" cols="50"
+                      placeholder="Tell us why you want to adopt..." required></textarea>
+
+            <br><br>
+
+            <label for="care">How will you take care of your pet?</label>
+            <br>
+
+            <textarea id="care" name="care" rows="5" cols="50"
+                      placeholder="Tell us about food, exercise, veterinary care, etc."
+                      required></textarea>
+
+            <br><br>
+
+            <h3>6. Agreement</h3>
+
+            <input type="checkbox" id="agreement" name="agreement" required>
+
+            <label for="agreement">
+                I understand that adopting a pet is a long-term responsibility
+                and I agree to provide proper care, food, shelter and medical
+                attention.
+            </label>
+
+            <br><br>
+
+            <input type="checkbox" id="information" name="information" required>
+
+            <label for="information">
+                I confirm that the information provided by me is correct.
+            </label>
+
+            <br><br>
+
+            <input type="submit" value="Submit Adoption Application">
+
+            <input type="reset" value="Clear Form">
+
+        </form>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Paws & Homes Adoption Centre. All Rights Reserved.</p>
+        <p>Made with ❤️ for animals in need.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
